@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning Techniques – Unit 4</title>
+<style>
+:root{--ink:#172033;--muted:#5d687b;--line:#dce3ee;--blue:#2457c5;--blue-soft:#edf3ff;--green:#087f68;--green-soft:#eaf8f4;--paper:#ffffff;--bg:#f3f6fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#14294d,#2457c5);color:#fff;padding:32px 18px}
+.header-inner{max-width:960px;margin:auto}
+header h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2;margin:0 0 8px}
+header p{margin:0;color:#e2eaff}
+main{max-width:960px;margin:24px auto;padding:0 16px 48px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:white}
+.panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,34px);box-shadow:0 8px 28px rgba(25,45,80,.06)}
+.panel.active{display:block}
+h2{font-size:1.45rem;line-height:1.3;margin:0 0 18px}
+h3{font-size:1.08rem;margin:22px 0 7px;color:#183b77}
+p{margin:8px 0}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+.diagram{border:1px solid var(--line);background:#fbfcff;border-radius:12px;padding:14px;margin:16px 0;overflow-x:auto}
+.diagram-title{font-weight:750;text-align:center;margin-bottom:10px;color:#263c65}
+svg{display:block;max-width:100%;height:auto;margin:auto}
+.caption{font-size:.88rem;color:var(--muted);text-align:center;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+th{background:#f0f4fb}
+.formula{background:var(--blue-soft);border-left:4px solid var(--blue);padding:12px 14px;border-radius:7px;margin:12px 0;font-weight:650}
+.tip{background:var(--green-soft);border-left:4px solid var(--green);padding:12px 14px;border-radius:7px;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:20px}
+@media print{
+ body{background:#fff}
+ header{background:#fff;color:#111;padding:10px 0}
+ header p{color:#333}
+ main{max-width:none;margin:0;padding:0}
+ .tabs,footer{display:none}
+ .panel{display:block!important;box-shadow:none;border:0;border-radius:0;padding:12px 0;page-break-after:always}
+ .panel:last-of-type{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<h1>Deep Learning Techniques – Unit 4</h1>
+<p>Two exam-focused answers with diagrams · CNN and RNN</p>
+</div></header>
+<main>
+<div class="tabs" role="tablist" aria-label="Unit 4 questions">
+<button class="tab" role="tab" id="tab-cnn" aria-controls="cnn" aria-selected="true">Question 1: CNN</button>
+<button class="tab" role="tab" id="tab-rnn" aria-controls="rnn" aria-selected="false">Question 2: RNN</button>
+</div>
+
+<section class="panel active" id="cnn" role="tabpanel" aria-labelledby="tab-cnn">
+<h2>Q1. Explain Convolutional Neural Networks (CNNs), including filters, convolution, stride, padding and weight sharing.</h2>
+<h3>1. Introduction</h3>
+<p>A Convolutional Neural Network (CNN) is a type of deep learning neural network mainly designed for image processing and computer vision. It is inspired by the human visual cortex and automatically learns useful features from images. Unlike a traditional Artificial Neural Network (ANN), which commonly uses fully connected layers, a CNN uses convolutional layers to identify local patterns such as edges, corners, textures and shapes. CNNs are used in image classification, object detection, facial recognition and medical image analysis.</p>
+
+<h3>2. Architecture of CNN</h3>
+<p>A typical CNN contains the following layers:</p>
+<ol>
+<li><b>Input layer:</b> Receives an image as pixel values, usually arranged by height, width and colour channels.</li>
+<li><b>Convolutional layer:</b> Applies filters to the image to extract useful features.</li>
+<li><b>Activation layer:</b> Applies a non-linear function such as ReLU.</li>
+<li><b>Pooling layer:</b> Reduces the spatial dimensions of feature maps.</li>
+<li><b>Flattening layer:</b> Converts the feature maps into a one-dimensional vector.</li>
+<li><b>Fully connected layer:</b> Uses the extracted features to perform classification or regression.</li>
+<li><b>Output layer:</b> Produces the final class or prediction.</li>
+</ol>
+<div class="diagram">
+<div class="diagram-title">CNN architecture</div>
+<svg viewBox="0 0 760 150" role="img" aria-label="CNN architecture from input image through convolution, activation, pooling, flattening, fully connected layer and output">
+<defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#64748b"/></marker></defs>
+<g font-family="Arial" font-size="13" text-anchor="middle">
+<g fill="#eaf1ff" stroke="#4776ce"><rect x="8" y="42" width="92" height="58" rx="9"/><rect x="120" y="42" width="92" height="58" rx="9"/><rect x="232" y="42" width="92" height="58" rx="9"/><rect x="344" y="42" width="92" height="58" rx="9"/><rect x="456" y="42" width="92" height="58" rx="9"/><rect x="568" y="42" width="92" height="58" rx="9"/></g>
+<g fill="#183b77" font-weight="700"><text x="54" y="66">Input</text><text x="54" y="84">image</text><text x="166" y="66">Convolution</text><text x="166" y="84">filters</text><text x="278" y="66">ReLU</text><text x="390" y="66">Pooling</text><text x="502" y="66">Flatten</text><text x="614" y="66">Dense</text></g>
+<g stroke="#64748b" stroke-width="2" marker-end="url(#arr1)"><path d="M100 71 H117"/><path d="M212 71 H229"/><path d="M324 71 H341"/><path d="M436 71 H453"/><path d="M548 71 H565"/></g>
+<rect x="674" y="42" width="78" height="58" rx="9" fill="#eaf8f4" stroke="#159b7d"/><text x="713" y="66" fill="#087f68" font-weight="700">Output</text><text x="713" y="84" fill="#087f68">class</text><path d="M660 71 H671" stroke="#64748b" stroke-width="2" marker-end="url(#arr1)"/>
+</g></svg>
+<div class="caption">The convolution and pooling stages extract and reduce features before classification.</div>
+</div>
+
+<h3>3. Convolution and filters</h3>
+<p>Convolution is the main operation in a CNN. A small matrix called a <b>filter or kernel</b> slides across the input image. At each position, corresponding filter and image values are multiplied and added. The result forms a new matrix called a <b>feature map</b>. Different filters learn to detect different features, such as vertical edges, horizontal edges, corners or textures. The network learns useful filter weights during training.</p>
+
+<h3>4. Stride</h3>
+<p>Stride is the number of pixels by which a filter moves at each step. With stride 1, the filter moves one pixel at a time; with stride 2, it moves two pixels. A larger stride generally produces a smaller feature map and reduces computation.</p>
+
+<h3>5. Padding</h3>
+<p>Padding means adding extra pixels, usually zeros, around the input image before convolution. It helps preserve spatial dimensions and allows edge and corner pixels to contribute more fully to feature extraction. Without padding, repeated convolutions can make feature maps shrink.</p>
+<div class="formula">Output size = (N − F + 2P) / S + 1<br><small>N = input size; F = filter size; P = padding; S = stride.</small></div>
+
+<h3>6. Weight sharing</h3>
+<p>Weight sharing means applying the same filter weights at different locations of an image. A filter that detects a vertical edge in one region can detect the same pattern elsewhere. This greatly reduces the number of trainable parameters, lowers computational cost and allows a feature to be detected regardless of its location.</p>
+
+<h3>7. Pooling layer</h3>
+<p>Pooling reduces the width and height of feature maps while retaining important information. <b>Max pooling</b> selects the largest value in a region, preserving the strongest detected feature. <b>Average pooling</b> calculates the average value in the region. Pooling reduces computation and makes the representation less sensitive to small changes in feature position.</p>
+
+<div class="diagram">
+<div class="diagram-title">Example: 2 × 2 max pooling</div>
+<svg viewBox="0 0 520 170" role="img" aria-label="Four by four feature map reduced to two by two by max pooling">
+<g font-family="Arial" text-anchor="middle">
+<text x="105" y="18" font-size="13" font-weight="700" fill="#263c65">Input feature map</text>
+<g stroke="#fff" stroke-width="2">
+<rect x="35" y="32" width="36" height="36" fill="#dce9ff"/><rect x="71" y="32" width="36" height="36" fill="#dce9ff"/><rect x="107" y="32" width="36" height="36" fill="#dff5ee"/><rect x="143" y="32" width="36" height="36" fill="#dff5ee"/>
+<rect x="35" y="68" width="36" height="36" fill="#dce9ff"/><rect x="71" y="68" width="36" height="36" fill="#dce9ff"/><rect x="107" y="68" width="36" height="36" fill="#dff5ee"/><rect x="143" y="68" width="36" height="36" fill="#dff5ee"/>
+<rect x="35" y="104" width="36" height="36" fill="#f3e8ff"/><rect x="71" y="104" width="36" height="36" fill="#f3e8ff"/><rect x="107" y="104" width="36" height="36" fill="#fff0d9"/><rect x="143" y="104" width="36" height="36" fill="#fff0d9"/>
+<rect x="35" y="140" width="36" height="26" fill="#f3e8ff"/><rect x="71" y="140" width="36" height="26" fill="#f3e8ff"/><rect x="107" y="140" width="36" height="26" fill="#fff0d9"/><rect x="143" y="140" width="36" height="26" fill="#fff0d9"/>
+</g>
+<g font-size="13" font-weight="700" fill="#20304b"><text x="53" y="55">2</text><text x="89" y="55">5</text><text x="125" y="55">1</text><text x="161" y="55">3</text><text x="53" y="91">7</text><text x="89" y="91">4</text><text x="125" y="91">6</text><text x="161" y="91">8</text><text x="53" y="127">3</text><text x="89" y="127">1</text><text x="125" y="127">9</text><text x="161" y="127">2</text><text x="53" y="158">6</text><text x="89" y="158">0</text><text x="125" y="158">4</text><text x="161" y="158">5</text></g>
+<path d="M220 86 H295" stroke="#64748b" stroke-width="2.5"/><path d="M286 78 L296 86 L286 94" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<text x="258" y="70" font-size="12" fill="#475569">2 × 2</text><text x="258" y="108" font-size="12" fill="#475569">max</text>
+<text x="405" y="18" font-size="13" font-weight="700" fill="#263c65">Pooled output</text>
+<g stroke="#fff" stroke-width="2"><rect x="340" y="48" width="58" height="48" rx="3" fill="#dce9ff"/><rect x="398" y="48" width="58" height="48" rx="3" fill="#dff5ee"/><rect x="340" y="96" width="58" height="48" rx="3" fill="#f3e8ff"/><rect x="398" y="96" width="58" height="48" rx="3" fill="#fff0d9"/></g>
+<g font-size="16" font-weight="700" fill="#20304b"><text x="369" y="77">7</text><text x="427" y="77">8</text><text x="369" y="125">6</text><text x="427" y="125">9</text></g>
+</g></svg>
+<div class="caption">Each 2 × 2 region is represented by its maximum value.</div>
+</div>
+
+<h3>8. Applications and conclusion</h3>
+<p>CNNs are used in image classification, object detection, facial recognition, medical image analysis and autonomous vehicles. In conclusion, CNNs automatically learn image features through convolutional filters. Stride and padding control feature-map dimensions, weight sharing reduces parameters, and pooling makes the model more efficient. These properties make CNNs highly effective for image-processing tasks.</p>
+<div class="tip"><b>Exam tip:</b> Draw the CNN architecture and explain filter, stride, padding and weight sharing clearly. These are the core parts of this question.</div>
+</section>
+
+<section class="panel" id="rnn" role="tabpanel" aria-labelledby="tab-rnn">
+<h2>Q2. Explain Recurrent Neural Networks (RNNs), BPTT, LSTM and GRU.</h2>
+<h3>1. Introduction</h3>
+<p>A Recurrent Neural Network (RNN) is a type of deep learning neural network designed to process sequential data. Unlike traditional neural networks, RNNs maintain a <b>hidden state</b>, which stores information from previous inputs. RNNs are useful when the order of data matters, such as text, speech, video and time-series data. Applications include language translation, speech recognition, sentiment analysis and text prediction.</p>
+
+<h3>2. Architecture and working of RNN</h3>
+<p>An RNN processes input data one step at a time. At each time step, it receives the current input and the previous hidden state. It produces an output and updates its hidden state. The same network parameters are shared across time steps, allowing the RNN to process sequences of different lengths.</p>
+<div class="diagram">
+<div class="diagram-title">RNN unfolded across three time steps</div>
+<svg viewBox="0 0 680 235" role="img" aria-label="RNN sequence with three cells, inputs, outputs and hidden state connections">
+<defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#64748b"/></marker></defs>
+<g font-family="Arial" text-anchor="middle">
+<g fill="#eaf1ff" stroke="#4776ce" stroke-width="2"><rect x="70" y="72" width="110" height="66" rx="12"/><rect x="285" y="72" width="110" height="66" rx="12"/><rect x="500" y="72" width="110" height="66" rx="12"/></g>
+<g font-size="16" font-weight="700" fill="#183b77"><text x="125" y="111">RNN Cell</text><text x="340" y="111">RNN Cell</text><text x="555" y="111">RNN Cell</text></g>
+<g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arr2)"><path d="M180 105 H282"/><path d="M395 105 H497"/><path d="M125 38 V68"/><path d="M340 38 V68"/><path d="M555 38 V68"/><path d="M125 142 V178"/><path d="M340 142 V178"/><path d="M555 142 V178"/></g>
+<g font-size="14" fill="#334155"><text x="125" y="25">x₁</text><text x="340" y="25">x₂</text><text x="555" y="25">x₃</text><text x="125" y="198">y₁</text><text x="340" y="198">y₂</text><text x="555" y="198">y₃</text><text x="230" y="91">h₁</text><text x="445" y="91">h₂</text><text x="340" y="226" font-size="12" fill="#64748b">Hidden state carries information from earlier inputs</text></g>
+</g></svg>
+<div class="caption">The hidden state is passed from one time step to the next.</div>
+</div>
+
+<h3>3. Backpropagation Through Time (BPTT)</h3>
+<p>Backpropagation Through Time is the training algorithm used for RNNs. It calculates gradients by unfolding the recurrent network across its time steps.</p>
+<ol>
+<li>The input sequence is passed through the RNN (forward pass).</li>
+<li>The network generates outputs at different time steps.</li>
+<li>The loss is calculated by comparing predictions with actual outputs.</li>
+<li>The error is propagated backwards through the unfolded network.</li>
+<li>Gradients are calculated using the chain rule.</li>
+<li>Weights are updated using gradient descent.</li>
+</ol>
+<div class="diagram">
+<div class="diagram-title">BPTT training process</div>
+<svg viewBox="0 0 640 112" role="img" aria-label="BPTT process from input sequence to forward pass, loss, backward through time, gradients and weight update">
+<defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#64748b"/></marker></defs>
+<g font-family="Arial" font-size="12" text-anchor="middle">
+<g fill="#edf3ff" stroke="#4776ce"><rect x="4" y="28" width="88" height="52" rx="8"/><rect x="112" y="28" width="88" height="52" rx="8"/><rect x="220" y="28" width="88" height="52" rx="8"/><rect x="328" y="28" width="88" height="52" rx="8"/><rect x="436" y="28" width="88" height="52" rx="8"/></g>
+<g fill="#183b77" font-weight="700"><text x="48" y="58">Input</text><text x="156" y="58">Forward</text><text x="264" y="58">Loss</text><text x="372" y="50">Backward</text><text x="372" y="65">through time</text><text x="480" y="50">Update</text><text x="480" y="65">weights</text></g>
+<g stroke="#64748b" stroke-width="2" marker-end="url(#arr3)"><path d="M92 54 H109"/><path d="M200 54 H217"/><path d="M308 54 H325"/><path d="M416 54 H433"/></g>
+<rect x="544" y="28" width="92" height="52" rx="8" fill="#eaf8f4" stroke="#159b7d"/><text x="590" y="58" fill="#087f68" font-weight="700">Trained RNN</text><path d="M524 54 H541" stroke="#64748b" stroke-width="2" marker-end="url(#arr3)"/>
+</g></svg>
+</div>
+<p>BPTT can be computationally expensive, especially for long sequences.</p>
+
+<h3>4. Vanishing and exploding gradients</h3>
+<p>During BPTT, gradients are repeatedly multiplied across time steps. <b>Vanishing gradients</b> occur when gradients become extremely small, making it difficult for the network to learn long-term dependencies. <b>Exploding gradients</b> occur when gradients become very large, causing unstable training. Solutions include gradient clipping, truncated backpropagation and using LSTM or GRU networks.</p>
+
+<h3>5. Long Short-Term Memory (LSTM)</h3>
+<p>LSTM is an improved type of RNN designed to remember important information for longer periods. It uses a cell state and three gates:</p>
+<ul>
+<li><b>Forget gate:</b> Decides what information should be removed from the cell state.</li>
+<li><b>Input gate:</b> Decides what new information should be stored.</li>
+<li><b>Output gate:</b> Controls the information passed to the next time step.</li>
+</ul>
+<div class="diagram">
+<div class="diagram-title">LSTM cell – main components</div>
+<svg viewBox="0 0 620 180" role="img" aria-label="LSTM cell with forget, input and output gates controlling cell state">
+<defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#64748b"/></marker></defs>
+<g font-family="Arial" text-anchor="middle">
+<rect x="18" y="60" width="90" height="48" rx="8" fill="#edf3ff" stroke="#4776ce"/><text x="63" y="88" font-size="13" fill="#183b77" font-weight="700">Previous state</text>
+<rect x="155" y="18" width="105" height="42" rx="8" fill="#fff0d9" stroke="#d69a35"/><text x="207" y="44" font-size="13" fill="#704b0c" font-weight="700">Forget gate</text>
+<rect x="155" y="69" width="105" height="42" rx="8" fill="#eaf8f4" stroke="#159b7d"/><text x="207" y="95" font-size="13" fill="#087f68" font-weight="700">Input gate</text>
+<rect x="155" y="120" width="105" height="42" rx="8" fill="#f3e8ff" stroke="#9b70c8"/><text x="207" y="146" font-size="13" fill="#68408f" font-weight="700">Output gate</text>
+<rect x="340" y="60" width="112" height="48" rx="8" fill="#edf3ff" stroke="#4776ce"/><text x="396" y="88" font-size="13" fill="#183b77" font-weight="700">Cell state</text>
+<rect x="510" y="60" width="92" height="48" rx="8" fill="#eaf8f4" stroke="#159b7d"/><text x="556" y="88" font-size="13" fill="#087f68" font-weight="700">Output</text>
+<g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arr4)"><path d="M108 84 H151"/><path d="M260 39 H335"/><path d="M260 90 H335"/><path d="M452 84 H507"/><path d="M260 141 H480 V110"/></g>
+<text x="310" y="14" font-size="11" fill="#64748b">Gate controls</text>
+</g></svg>
+<div class="caption">The gates regulate what is forgotten, stored and output.</div>
+</div>
+
+<h3>6. Gated Recurrent Unit (GRU)</h3>
+<p>GRU is another improved RNN architecture. It uses two gates: the <b>reset gate</b>, which controls how much previous information is forgotten, and the <b>update gate</b>, which controls how much previous information is retained and combined with new information. GRU does not have a separate cell state or output gate.</p>
+
+<h3>7. LSTM and GRU comparison</h3>
+<table><thead><tr><th>LSTM</th><th>GRU</th></tr></thead><tbody>
+<tr><td>Three gates</td><td>Two gates</td></tr><tr><td>Separate cell state</td><td>No separate cell state</td></tr><tr><td>More parameters</td><td>Fewer parameters</td></tr><tr><td>More complex architecture</td><td>Generally faster and simpler</td></tr>
+</tbody></table>
+
+<h3>8. Applications and conclusion</h3>
+<p>RNNs and their variants are used in speech recognition, machine translation, text generation, sentiment analysis, time-series forecasting and video processing. In conclusion, RNNs are useful for sequential data because they maintain information through hidden states. BPTT trains the network, while LSTM and GRU architectures help address the limitations of traditional RNNs when learning long-term dependencies.</p>
+<div class="tip"><b>Exam tip:</b> Practise the unfolded RNN diagram, BPTT flowchart and the three LSTM gates. For GRU, remember reset gate and update gate.</div>
+</section>
+</main>
+<footer>Unit 4 revision webpage · Use the tabs to switch questions · Print or save as PDF from your browser.</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+const panels=[...document.querySelectorAll('.panel')];
+function activate(tab){
+  tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
+  panels.forEach(p=>p.classList.toggle('active',p.id===tab.getAttribute('aria-controls')));
+}
+tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>activate(tab));
+  tab.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault(); const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+      activate(next); next.focus();
+    }
+  });
+});
+</script>
+</body>
+</html>

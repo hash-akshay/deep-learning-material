@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Learning Techniques – Unit 3</title>
+<style>
+:root{--ink:#192536;--muted:#596779;--line:#dce3eb;--blue:#2457a7;--pale:#edf3fc;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 Arial,Helvetica,sans-serif}
+header{background:#14243a;color:white;text-align:center;padding:27px 16px}header h1{font-size:26px;margin:0 0 5px}header p{margin:0;color:#d6dfeb}
+main{max-width:1000px;margin:22px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-weight:700;color:var(--ink);cursor:pointer}
+.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+article{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 3px 14px #14243a0b}
+article.active{display:block}h2{font-size:23px;line-height:1.3;margin:0 0 12px}h3{font-size:18px;margin:18px 0 6px}p{margin:8px 0}ul,ol{padding-left:23px}li{margin:4px 0}
+.diagram{border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:12px;margin:16px 0;overflow-x:auto}
+.diagram svg{display:block;width:100%;height:auto;min-width:510px;max-width:850px;margin:auto}.caption{text-align:center;color:var(--muted);font-size:13px;margin-top:5px}
+.note{background:var(--pale);border-left:4px solid var(--blue);padding:10px 13px;border-radius:5px;margin:14px 0}
+.footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:11px;margin-top:18px}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#f1f5fa}
+@media(max-width:620px){article{padding:16px}.tabs button{flex:1 1 100%}header h1{font-size:22px}}
+@media print{body{background:white}header{background:white;color:black;border-bottom:1px solid #aaa}header p{color:#444}.tabs{display:none}article{display:block!important;box-shadow:none;border:0;page-break-after:always}main{max-width:none;margin:0;padding:0}}
+</style></head>
+<body>
+<header><h1>Deep Learning Techniques – Unit 3</h1><p>Exam-focused answers · 7-mark preparation · Diagrams included</p></header>
+<main>
+<nav class="tabs">
+<button class="active" data-tab="q1">Q1. Types of Neural Networks</button>
+<button data-tab="q2">Q2. Keras Architecture & Workflow</button>
+<button data-tab="q3">Q3. Anatomy of a Neural Network</button>
+<button data-tab="q4">Q4. Reuters Dataset</button>
+</nav>
+
+<article id="q1" class="active">
+<h2>1. Explain different types of neural networks.</h2>
+<p><b>Introduction:</b> A neural network is a deep-learning model made of connected processing layers. It receives input data, transforms it through layers and produces an output or prediction. The type of network and layer arrangement depend on the format of the input data and the task to be performed. The Unit 3 material explains dense, recurrent and convolutional layers, along with different network topologies.</p>
+<h3>1. Feedforward / Dense Neural Networks</h3>
+<p>A dense network is also called a fully connected network. In this structure, each neuron in one layer is connected to the neurons in the next layer. Data moves from the input layer through hidden layers to the output layer. It is suitable for simple vector or tabular data represented as a two-dimensional tensor with the shape (samples, features). In Keras, the Dense layer is used to construct this type of model. For example, the IMDB movie-review classification model uses a stack of Dense layers with ReLU activation and a final sigmoid output for positive or negative classification.</p>
+<h3>2. Convolutional Neural Networks (CNNs)</h3>
+<p>CNNs are designed mainly for image data. Images are represented as four-dimensional tensors in batches, and the Unit 3 notes identify the Conv2D layer as a suitable layer for this format. Convolutional layers process local image patterns and are commonly used in computer-vision tasks. CNNs are useful when the input contains spatial information, such as objects and visual features in images.</p>
+<h3>3. Recurrent Neural Networks (RNNs)</h3>
+<p>Recurrent networks are designed for sequence data. The input is represented as a three-dimensional tensor with the shape (samples, timesteps, features). Unlike a simple dense layer, a recurrent layer processes information across time steps. LSTM is an example of a recurrent layer mentioned in the notes. Such networks are useful for sequential information, including text and time-dependent data.</p>
+<h3>4. Different Network Topologies</h3>
+<p>A deep-learning model can be represented as a directed acyclic graph of layers. A common arrangement is a linear stack that maps one input to one output. The notes also identify two-branch networks, multihead networks and Inception blocks. These structures support more complex data flows, such as combining information from separate paths or producing multiple outputs.</p>
+<div class="diagram"><svg viewBox="0 0 760 235" role="img" aria-label="Types of neural network layers">
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.5"><rect x="18" y="12" width="220" height="54" rx="9"/><rect x="270" y="12" width="220" height="54" rx="9"/><rect x="522" y="12" width="220" height="54" rx="9"/><rect x="18" y="145" width="220" height="64" rx="9"/><rect x="270" y="145" width="220" height="64" rx="9"/><rect x="522" y="145" width="220" height="64" rx="9"/></g>
+<g font-family="Arial" fill="#192536" text-anchor="middle"><text x="128" y="35" font-size="16" font-weight="bold">Dense Network</text><text x="128" y="53" font-size="13">Vector / tabular data</text><text x="380" y="35" font-size="16" font-weight="bold">CNN</text><text x="380" y="53" font-size="13">Image data</text><text x="632" y="35" font-size="16" font-weight="bold">RNN / LSTM</text><text x="632" y="53" font-size="13">Sequence data</text><text x="128" y="171" font-size="14">Fully connected layers</text><text x="128" y="190" font-size="13">Dense class</text><text x="380" y="171" font-size="14">Convolutional layers</text><text x="380" y="190" font-size="13">Conv2D</text><text x="632" y="171" font-size="14">Recurrent layers</text><text x="632" y="190" font-size="13">LSTM</text></g>
+<g stroke="#2457a7" stroke-width="1.8"><path d="M128 66 V139 M380 66 V139 M632 66 V139"/></g>
+</svg><div class="caption">Figure 1: Neural-network layer types matched to data formats.</div></div>
+<div class="diagram"><svg viewBox="0 0 760 170" role="img" aria-label="Linear and branched neural network topologies">
+<g fill="#f1f5fa" stroke="#2457a7" stroke-width="1.4"><rect x="10" y="52" width="90" height="48" rx="7"/><rect x="145" y="52" width="90" height="48" rx="7"/><rect x="280" y="52" width="90" height="48" rx="7"/><rect x="415" y="52" width="90" height="48" rx="7"/><rect x="10" y="122" width="90" height="35" rx="7"/><rect x="180" y="12" width="100" height="35" rx="7"/><rect x="180" y="122" width="100" height="35" rx="7"/><rect x="350" y="67" width="100" height="35" rx="7"/></g>
+<g font-family="Arial" font-size="13" fill="#192536" text-anchor="middle"><text x="55" y="81">Input</text><text x="190" y="81">Layer 1</text><text x="325" y="81">Layer 2</text><text x="460" y="81">Output</text><text x="55" y="144">Branch A</text><text x="230" y="34">Branch B</text><text x="230" y="144">Branch A</text><text x="400" y="89">Merge</text></g>
+<g stroke="#2457a7" stroke-width="1.6" fill="none"><path d="M100 76 H141 M235 76 H276 M370 76 H411 M100 139 H176 M100 139 L176 139 M280 29 H320 V84 H346 M280 139 H320 V84"/></g>
+<text x="600" y="68" font-family="Arial" font-size="15" fill="#192536">Linear stack</text><text x="600" y="91" font-family="Arial" font-size="13" fill="#596779">and multi-branch</text><text x="600" y="109" font-family="Arial" font-size="13" fill="#596779">topologies</text>
+</svg><div class="caption">Figure 2: Examples of a linear stack and a branched network arrangement.</div></div>
+<p><b>Conclusion:</b> Dense networks are appropriate for vector data, CNNs for images and recurrent networks such as LSTM for sequences. Two-branch, multihead and Inception structures provide alternative ways to connect layers. Selecting a suitable architecture helps the model process the input data effectively.</p>
+<div class="footer">Source basis: Unit 3 PDF, pages 1–2. The notes describe these layer families and topologies; broader architecture examples are not added beyond that scope.</div>
+</article>
+
+<article id="q2">
+<h2>2. Explain Keras architecture and the Keras workflow.</h2>
+<p><b>Introduction:</b> Keras is a Python deep-learning framework that provides a convenient, high-level way to define and train neural-network models. It was developed to support fast experimentation and offers a user-friendly API. The same Keras code can run on a CPU or GPU. It also provides built-in support for convolutional networks, recurrent networks and models that combine different types of layers.</p>
+<h3>Keras architecture</h3>
+<p>Keras is a model-level library. It provides high-level building blocks, such as layers and models, but does not itself perform all low-level tensor operations and differentiation. It relies on a backend engine to perform these operations. The Unit 3 material identifies TensorFlow, Theano and Microsoft Cognitive Toolkit (CNTK) as backend implementations. This modular design allows Keras code to work with different backends without changing the model code.</p>
+<p>The software and hardware stack can be understood in layers. At the top is Keras, which provides the model-building interface. Below it is a backend such as TensorFlow, Theano or CNTK. Supporting libraries such as CUDA/cuDNN and numerical libraries help execute operations. At the bottom are hardware devices such as GPUs and CPUs.</p>
+<h3>Features of Keras</h3>
+<ul><li>Simple and user-friendly API for rapid model development.</li><li>Runs on CPU or GPU.</li><li>Supports CNNs, recurrent networks and combinations of them.</li><li>Supports multi-input and multi-output models, layer sharing and model sharing.</li><li>Provides high-level building blocks for deep-learning models.</li></ul>
+
+<h3>Example: Building and training a simple Keras model</h3>
+<p>The following example demonstrates the four Keras workflow stages using a simple model. It assumes that <b>x_train</b> contains input vectors with 784 features and <b>y_train</b> contains one-hot encoded labels for 10 classes. This is an illustrative classification example; the data must be loaded and preprocessed before running the code.</p>
+<div class="note"><b>Step 1 – Define the data:</b> Prepare input tensors and target tensors. Here, each input sample has 784 features and each target represents one of 10 classes.</div>
+<div class="diagram" style="padding:0">
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;font:14px/1.55 Consolas,monospace;color:#182230"><code># Import required Keras components
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# x_train: input data with 784 features per sample
+# y_train: one-hot encoded target labels (10 classes)
+
+# Step 2: Define the model
+model = keras.Sequential([
+    layers.Dense(32, activation="relu", input_shape=(784,)),
+    layers.Dense(32, activation="relu"),
+    layers.Dense(10, activation="softmax")
+])
+
+# Step 3: Compile the model
+model.compile(
+    optimizer="rmsprop",
+    loss="categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+# Step 4: Train the model
+model.fit(
+    x_train,
+    y_train,
+    epochs=10,
+    batch_size=32,
+    validation_split=0.2
+)</code></pre>
+</div>
+<p><b>Explanation of the code:</b></p>
+<ul>
+<li><b>Import:</b> Keras and its layers are imported from TensorFlow.</li>
+<li><b>Sequential:</b> Creates a linear stack of layers.</li>
+<li><b>First Dense layer:</b> Accepts 784 input features and has 32 neurons with ReLU activation.</li>
+<li><b>Second Dense layer:</b> Contains another 32 neurons with ReLU activation.</li>
+<li><b>Output layer:</b> Contains 10 neurons and softmax produces probabilities for 10 classes.</li>
+<li><b>Compile:</b> RMSProp is the optimizer, categorical cross-entropy is the loss function, and accuracy is monitored.</li>
+<li><b>Fit:</b> Trains the model for 10 epochs using batches of 32 samples. Twenty percent of the training data is used for validation.</li>
+</ul>
+<div class="note"><b>Remember for the exam:</b> The four main Keras steps are <b>Define data → Define model → Compile → Fit</b>. The exact number of layers, units, epochs and batch size can change according to the problem.</div>
+
+<h3>Keras workflow</h3>
+<ol><li><b>Define training data:</b> Prepare input tensors and their corresponding target tensors.</li><li><b>Define the model:</b> Create a network of layers that maps inputs to targets. A Sequential model is suitable for a linear stack of layers. The Functional API supports more flexible directed acyclic graphs.</li><li><b>Configure the learning process:</b> Select a loss function, optimizer and metrics to monitor. The loss measures prediction error, while the optimizer determines how the network weights are updated.</li><li><b>Train the model:</b> Call the <b>fit()</b> method to iterate over the training data and learn the model parameters.</li></ol>
+<div class="diagram"><svg viewBox="0 0 760 155" role="img" aria-label="Keras backend software and hardware stack">
+<g stroke="#2457a7" stroke-width="1.5"><rect x="205" y="8" width="350" height="34" rx="7" fill="#e4ecfa"/><rect x="205" y="51" width="350" height="34" rx="7" fill="#f5ead7"/><rect x="205" y="94" width="165" height="34" rx="7" fill="#f1f5fa"/><rect x="390" y="94" width="165" height="34" rx="7" fill="#f1f5fa"/></g>
+<g font-family="Arial" fill="#192536" font-size="15" text-anchor="middle"><text x="380" y="30">Keras – high-level model library</text><text x="380" y="73">TensorFlow / Theano / CNTK – backend</text><text x="287" y="116">GPU libraries</text><text x="472" y="116">CPU libraries</text><text x="380" y="149" font-size="12">Runs on GPU or CPU hardware</text></g>
+</svg><div class="caption">Figure 1: Simplified Keras software and hardware stack (based on page 3 of the notes).</div></div>
+<div class="diagram"><svg viewBox="0 0 760 150" role="img" aria-label="Four steps in Keras workflow">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.4"><rect x="12" y="34" width="160" height="65" rx="8"/><rect x="207" y="34" width="160" height="65" rx="8"/><rect x="402" y="34" width="160" height="65" rx="8"/><rect x="597" y="34" width="150" height="65" rx="8"/></g>
+<g font-family="Arial" fill="#192536" text-anchor="middle" font-size="14"><text x="92" y="60">1. Define</text><text x="92" y="79">data</text><text x="287" y="60">2. Define</text><text x="287" y="79">model</text><text x="482" y="60">3. Compile</text><text x="482" y="79">loss + optimizer</text><text x="672" y="60">4. Fit</text><text x="672" y="79">training data</text></g>
+<g stroke="#2457a7" stroke-width="2" marker-end="url(#ar)"><path d="M172 66 H203"/><path d="M367 66 H398"/><path d="M562 66 H593"/></g>
+</svg><div class="caption">Figure 2: Four stages of the Keras workflow.</div></div>
+<p><b>Conclusion:</b> Keras simplifies deep-learning development by separating model design from backend computation. Its workflow is to define data, build a model, configure learning and train using fit(). Sequential and Functional APIs allow developers to create both simple and complex network architectures.</p>
+<div class="footer">Source basis: Unit 3 PDF, pages 2–4. The stack diagram follows the original software/hardware illustration on page 3.</div>
+</article>
+
+<article id="q3">
+<h2>3. Explain the anatomy of a neural network.</h2>
+<p><b>Introduction:</b> The anatomy of a neural network describes its main components and how they work together during training. According to the Unit 3 material, training revolves around four important objects: layers combined into a network or model, input data and corresponding targets, a loss function and an optimizer. These components form a learning system that produces predictions and improves them by updating its weights.</p>
+<h3>1. Layers</h3>
+<p>A layer is the fundamental data-processing unit of a neural network. It accepts one or more tensors as input and produces one or more tensors as output. Layers can have internal state, such as weights. Different layers are suitable for different data formats. Dense or fully connected layers process vector data represented as two-dimensional tensors. Recurrent layers such as LSTM process sequence data represented as three-dimensional tensors. Conv2D layers process image data represented as four-dimensional tensors.</p>
+<h3>2. Model</h3>
+<p>A model is a network formed by connecting layers. It maps input data to predictions. A common model is a linear stack of layers, where the output of one layer becomes the input of the next. A model can also have more complex topologies, including two-branch networks, multihead networks and Inception blocks. The arrangement of layers determines how data is transformed.</p>
+<h3>3. Input data and targets</h3>
+<p>Input data is supplied to the network for processing. The corresponding targets represent the expected or correct outputs. During training, the network produces predictions from the inputs. These predictions are compared with the targets to determine how well the model is performing.</p>
+<h3>4. Loss function</h3>
+<p>The loss function, also called the objective function, measures the difference between the network predictions and the true targets. It produces a loss value that acts as a feedback signal. A smaller loss generally indicates that the predictions are closer to the expected outputs. The choice of loss function depends on the task being performed.</p>
+<h3>5. Optimizer</h3>
+<p>The optimizer determines how the network is updated based on the loss value. It uses the learning signal to adjust the network’s weights so that the loss can be reduced. Thus, the loss function tells the network how much error exists, while the optimizer determines how learning proceeds.</p>
+<div class="diagram"><svg viewBox="0 0 760 245" role="img" aria-label="Anatomy of a neural network training cycle">
+<defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.5"><rect x="25" y="22" width="135" height="50" rx="8"/><rect x="220" y="22" width="145" height="50" rx="8"/><rect x="425" y="22" width="135" height="50" rx="8"/><rect x="600" y="22" width="135" height="50" rx="8"/><rect x="425" y="145" width="135" height="50" rx="8"/><rect x="220" y="145" width="145" height="50" rx="8"/></g>
+<g font-family="Arial" fill="#192536" text-anchor="middle" font-size="14"><text x="92" y="52">Input data</text><text x="292" y="43">Layers / model</text><text x="292" y="60">with weights</text><text x="492" y="52">Predictions</text><text x="667" y="43">Targets</text><text x="667" y="60">expected output</text><text x="492" y="175">Loss function</text><text x="292" y="175">Optimizer</text></g>
+<g stroke="#2457a7" stroke-width="1.8" fill="none" marker-end="url(#arr2)"><path d="M160 47 H216"/><path d="M365 47 H421"/><path d="M560 47 H596"/><path d="M667 72 V115 H492 V141"/><path d="M492 72 V141"/><path d="M425 170 H369"/><path d="M220 170 H92 V76"/></g>
+<text x="92" y="220" font-family="Arial" font-size="13" fill="#596779" text-anchor="middle">Weights are updated</text>
+<text x="92" y="237" font-family="Arial" font-size="13" fill="#596779" text-anchor="middle">for next iteration</text>
+</svg><div class="caption">Figure 1: Relationship between layers, predictions, targets, loss and optimizer.</div></div>
+<div class="diagram"><svg viewBox="0 0 740 135" role="img" aria-label="Layer selection according to data type">
+<g fill="#f1f5fa" stroke="#2457a7" stroke-width="1.4"><rect x="10" y="15" width="220" height="43" rx="8"/><rect x="260" y="15" width="220" height="43" rx="8"/><rect x="510" y="15" width="220" height="43" rx="8"/><rect x="10" y="79" width="220" height="43" rx="8"/><rect x="260" y="79" width="220" height="43" rx="8"/><rect x="510" y="79" width="220" height="43" rx="8"/></g>
+<g font-family="Arial" fill="#192536" font-size="14" text-anchor="middle"><text x="120" y="42">Vector data</text><text x="370" y="42">Sequence data</text><text x="620" y="42">Image data</text><text x="120" y="106">Dense layer</text><text x="370" y="106">LSTM layer</text><text x="620" y="106">Conv2D layer</text></g>
+</svg><div class="caption">Figure 2: Examples of suitable layers for different input data types.</div></div>
+<p><b>Conclusion:</b> A neural network learns through the combined operation of layers, input data, targets, loss function and optimizer. Layers transform data into predictions; the loss function measures prediction error; and the optimizer updates weights. Repeating this process improves the model’s performance on the task.</p>
+<div class="footer">Source basis: Unit 3 PDF, pages 1–2; the first diagram is adapted from Figure 3.1 on page 1.</div>
+</article>
+
+<article id="q4">
+<h2>4. Explain Reuters dataset and multiclass classification.</h2>
+<p><b>Introduction:</b> Multiclass classification is a machine-learning task in which an input must be assigned to one of more than two classes. The Unit 3 material demonstrates this using the Reuters newswire dataset. The objective is to classify short news articles into their correct topics using a neural network built with Keras.</p>
+<h3>1. Reuters dataset</h3>
+<p>The Reuters dataset contains short newswires and their topics, published by Reuters in 1986. It has 46 different topic categories and is available through Keras. In the example, each newswire belongs to one topic, so it is a single-label multiclass classification problem. If one newswire could belong to several topics, it would instead be a multilabel multiclass problem. The example loads the top 10,000 most frequently occurring words to keep the input representation manageable. The material reports 8,982 training samples and 2,246 test samples.</p>
+<h3>2. Data preparation</h3>
+<p>The newswire data is represented as sequences of integer word indices. These sequences are converted into vectors using a process called vectorization. A vector of 10,000 dimensions is created for each sample, and the positions corresponding to words in that newswire are set to 1. The remaining positions are 0. The labels are also converted into one-hot encoded vectors of 46 dimensions, because there are 46 possible topics. Keras provides the to_categorical() utility for this conversion.</p>
+<h3>3. Building the model</h3>
+<p>The example uses a Sequential neural network containing two Dense hidden layers, each with 64 units and ReLU activation. The final Dense layer contains 46 units, one for each topic. It uses the softmax activation function. Softmax produces a probability distribution over the 46 classes, and all 46 output probabilities sum to 1. The class with the highest probability is selected as the predicted topic.</p>
+<h3>4. Compilation and training</h3>
+<p>The model is compiled using the RMSProp optimizer, categorical cross-entropy loss and accuracy as the metric. Categorical cross-entropy compares the predicted probability distribution with the true label distribution. A validation set of 1,000 samples is separated from the training data. The model is then trained for 20 epochs with a batch size of 512 using the fit() method.</p>
+<h3>5. Evaluation and observation</h3>
+<p>Training and validation loss are monitored across epochs. The graph on page 15 shows training loss decreasing continuously, while validation loss decreases initially and later rises slightly. This indicates that the model learns the training data, but its performance on unseen validation data does not continue improving at the same rate. Monitoring both curves helps identify possible overfitting.</p>
+<div class="diagram"><svg viewBox="0 0 760 170" role="img" aria-label="Reuters multiclass classification pipeline">
+<defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.4"><rect x="8" y="42" width="125" height="60" rx="8"/><rect x="158" y="42" width="125" height="60" rx="8"/><rect x="308" y="42" width="125" height="60" rx="8"/><rect x="458" y="42" width="125" height="60" rx="8"/><rect x="608" y="42" width="140" height="60" rx="8"/></g>
+<g font-family="Arial" fill="#192536" text-anchor="middle" font-size="13"><text x="70" y="67">Reuters</text><text x="70" y="84">newswires</text><text x="220" y="67">Vectorize</text><text x="220" y="84">word indices</text><text x="370" y="67">Dense layers</text><text x="370" y="84">64 + 64</text><text x="520" y="67">Softmax</text><text x="520" y="84">46 outputs</text><text x="678" y="67">Predicted</text><text x="678" y="84">topic</text></g>
+<g stroke="#2457a7" stroke-width="1.8" marker-end="url(#arr3)"><path d="M133 72 H154"/><path d="M283 72 H304"/><path d="M433 72 H454"/><path d="M583 72 H604"/></g>
+</svg><div class="caption">Figure 1: Reuters multiclass classification process.</div></div>
+<div class="diagram"><svg viewBox="0 0 720 185" role="img" aria-label="Conceptual training and validation loss graph">
+<path d="M65 15 V145 H675" stroke="#192536" stroke-width="1.5" fill="none"/><path d="M75 34 C150 82 210 112 290 119 S470 126 650 130" fill="none" stroke="#2457a7" stroke-width="3"/><path d="M75 40 C150 87 205 105 290 106 S440 99 520 92 S600 95 650 90" fill="none" stroke="#d97706" stroke-width="3"/>
+<g font-family="Arial" fill="#192536" font-size="13"><text x="18" y="22">Loss</text><text x="340" y="172">Epochs</text><text x="515" y="28" fill="#2457a7">Training loss</text><text x="515" y="48" fill="#d97706">Validation loss</text></g>
+</svg><div class="caption">Figure 2: Conceptual pattern based on the training/validation loss plot on page 15.</div></div>
+<p><b>Conclusion:</b> The Reuters example demonstrates multiclass classification using Keras. Newswire sequences are vectorized, labels are one-hot encoded, and a Dense network with a 46-unit softmax output predicts the topic. Categorical cross-entropy and RMSProp are used during training, while validation loss helps monitor generalization.</p>
+<div class="footer">Source basis: Unit 3 PDF, pages 10–15. Dataset sizes and model configuration follow the supplied notes.</div>
+</article>
+<p class="footer">Study method: First memorize the bold terms and diagrams, then revise the steps. Use your browser’s Print option to save or print the answers.</p>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('.tabs button')], articles=[...document.querySelectorAll('article')];
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));articles.forEach(a=>a.classList.toggle('active',a.id===b.dataset.tab));}));
+</script></body></html>

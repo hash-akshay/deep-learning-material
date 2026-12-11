@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Learning Techniques – Unit 1</title>
+<style>
+:root{--ink:#1b2939;--muted:#5b6878;--line:#dce3eb;--blue:#2457a7;--pale:#edf3fc;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 Arial,Helvetica,sans-serif}
+header{background:#14243a;color:#fff;text-align:center;padding:27px 16px}header h1{font-size:26px;margin:0 0 5px}header p{margin:0;color:#d6dfeb}
+main{max-width:1000px;margin:22px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-weight:700;color:var(--ink);cursor:pointer}
+.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+article{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 3px 14px #14243a0b}
+article.active{display:block}h2{font-size:23px;line-height:1.3;margin:0 0 12px}h3{font-size:18px;margin:18px 0 6px}p{margin:8px 0}ul,ol{padding-left:23px}li{margin:4px 0}
+.diagram{border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:12px;margin:16px 0;overflow-x:auto}
+.diagram svg{display:block;width:100%;height:auto;min-width:510px;max-width:850px;margin:auto}.caption{text-align:center;color:var(--muted);font-size:13px;margin-top:5px}
+.note{background:var(--pale);border-left:4px solid var(--blue);padding:10px 13px;border-radius:5px;margin:14px 0}
+.footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:11px;margin-top:18px}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#f1f5fa}
+@media(max-width:620px){article{padding:16px}.tabs button{flex:1 1 100%}header h1{font-size:22px}}
+@media print{body{background:#fff}header{background:#fff;color:#000;border-bottom:1px solid #aaa}header p{color:#444}.tabs{display:none}article{display:block!important;box-shadow:none;border:0;page-break-after:always}main{max-width:none;margin:0;padding:0}}
+</style></head><body>
+<header><h1>Deep Learning Techniques – Unit 1</h1><p>Exam-focused answers · 7-mark preparation · Neat diagrams included</p></header>
+<main>
+<nav class="tabs">
+<button class="active" data-tab="q1">Q1. Decision Trees & Random Forests</button>
+<button data-tab="q2">Q2. Gradient Boosting</button>
+<button data-tab="q3">Q3. Probabilistic Modelling</button>
+<button data-tab="q4">Q4. AI, ML, DL & History</button>
+<button data-tab="q5">Q5. Overfitting & Underfitting</button>
+</nav>
+
+<article id="q1" class="active">
+<h2>1. Explain Decision Tree and Random Forest algorithms. How are Random Forests related to Decision Trees?</h2>
+<p><b>Introduction:</b> A decision tree is a supervised machine-learning model used for classification and regression. It represents decisions in a flowchart-like structure. A random forest is an ensemble learning method that builds many decision trees and combines their outputs to produce a more robust prediction. Therefore, random forests are directly based on decision-tree learning.</p>
+<h3>Decision Tree</h3>
+<p>A decision tree contains a <b>root node</b>, internal decision nodes, branches and leaf nodes. The root represents the first question asked about the input data. Each internal node tests a feature or condition. The branch represents the result of that test, and a leaf node gives the final class or predicted value.</p>
+<p><b>Working:</b> First, the training data is supplied to the algorithm. The algorithm selects a feature and condition that divide the data into groups. It repeats this process on the resulting subsets until a stopping condition is reached. For classification, the leaf gives a class label; for regression, it gives a numerical prediction. Decision trees are easy to visualize and interpret, but a single tree may be sensitive to the training data.</p>
+<h3>Random Forest</h3>
+<p>Random forest improves decision-tree learning by creating a large collection of specialized trees. Each tree is trained using a randomly selected sample of the training data, and feature selection is randomized when making splits. This creates diversity among the trees. Their predictions are then combined, a process called <b>ensemble learning</b>.</p>
+<p><b>Working steps:</b></p>
+<ol><li>Take the original training dataset.</li><li>Create multiple random samples from the dataset.</li><li>Train a separate decision tree on each sample, using randomized feature choices.</li><li>Give the same new input to all trees.</li><li>Combine the outputs to obtain the final prediction.</li></ol>
+<p><b>Classification:</b> Each tree predicts a class. The forest selects the class receiving the majority of votes. <b>Regression:</b> Each tree predicts a numerical value, and the forest combines the values, commonly by averaging them.</p>
+<div class="diagram"><svg viewBox="0 0 760 220" role="img" aria-label="Decision tree structure">
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.5"><rect x="300" y="8" width="160" height="42" rx="8"/><rect x="100" y="91" width="170" height="42" rx="8"/><rect x="490" y="91" width="170" height="42" rx="8"/><rect x="35" y="171" width="130" height="38" rx="8"/><rect x="205" y="171" width="130" height="38" rx="8"/><rect x="465" y="171" width="130" height="38" rx="8"/><rect x="625" y="171" width="110" height="38" rx="8"/></g>
+<g font-family="Arial" fill="#192536" text-anchor="middle" font-size="13"><text x="380" y="34">Root: Feature test</text><text x="185" y="117">Decision node</text><text x="575" y="117">Decision node</text><text x="100" y="195">Class A</text><text x="270" y="195">Class B</text><text x="530" y="195">Class A</text><text x="680" y="195">Class B</text></g>
+<g stroke="#2457a7" stroke-width="1.6" fill="none"><path d="M340 50 L185 91 M420 50 L575 91 M145 133 L100 171 M225 133 L270 171 M535 133 L530 171 M615 133 L680 171"/></g>
+</svg><div class="caption">Figure 1: A decision tree uses feature-based questions to reach a prediction.</div></div>
+<div class="diagram"><svg viewBox="0 0 760 190" role="img" aria-label="Random forest ensemble">
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.4"><rect x="10" y="65" width="110" height="50" rx="8"/><rect x="175" y="10" width="125" height="48" rx="8"/><rect x="175" y="70" width="125" height="48" rx="8"/><rect x="175" y="130" width="125" height="48" rx="8"/><rect x="380" y="60" width="145" height="65" rx="8"/><rect x="590" y="60" width="155" height="65" rx="8"/></g>
+<g font-family="Arial" fill="#192536" text-anchor="middle" font-size="13"><text x="65" y="94">Input data</text><text x="237" y="39">Tree 1</text><text x="237" y="99">Tree 2</text><text x="237" y="159">Tree 3 ...</text><text x="452" y="87">Combine votes /</text><text x="452" y="105">average values</text><text x="667" y="87">Final prediction</text><text x="667" y="105">class / number</text></g>
+<g stroke="#2457a7" stroke-width="1.6" fill="none"><path d="M120 90 L175 34 M120 90 H175 M120 90 L175 154 M300 34 L380 80 M300 94 H380 M300 154 L380 110 M525 92 H590"/></g>
+</svg><div class="caption">Figure 2: Random forest combines predictions from multiple decision trees.</div></div>
+<h3>Advantages and conclusion</h3>
+<ul><li>Works for both classification and regression.</li><li>Combining trees generally improves robustness compared with relying on one tree.</li><li>Can handle a wide range of prediction problems.</li><li>Individual decision trees are easier to interpret; a forest is less directly interpretable.</li></ul>
+<p>In conclusion, a decision tree makes predictions through a sequence of feature-based decisions. A random forest extends this idea by training many trees and combining their outputs. This ensemble approach makes random forests a practical and powerful method for many traditional machine-learning tasks.</p>
+<div class="footer">Source basis: Unit 1 PDF, page 9; January 2024 papers, Sets 2, 3 and 4.</div>
+</article>
+
+<article id="q2">
+<h2>2. Explain Gradient Boosting Machines and how the performance of the Gradient Boosting Algorithm can be improved.</h2>
+<p><b>Introduction:</b> A Gradient Boosting Machine (GBM) is an ensemble machine-learning technique that combines several weak prediction models, generally decision trees, to create a stronger model. Instead of training all trees independently, gradient boosting builds new models iteratively. Each new model focuses on correcting the weak points or errors made by the previous model.</p>
+<h3>Working principle</h3>
+<p>Gradient boosting builds an additive model in stages. First, an initial model makes predictions on the training data. The errors between the actual and predicted values are then calculated. A new decision tree is trained to predict or reduce these errors. Its contribution is added to the existing model. This process is repeated, and each new tree improves the combined prediction.</p>
+<p>The word <b>gradient</b> refers to the use of the gradient of a loss function to determine the direction in which the model should improve. The objective is to reduce the loss between actual outputs and predicted outputs.</p>
+<h3>Algorithm steps</h3>
+<ol><li>Initialize the model with a simple prediction.</li><li>Calculate the loss or errors between actual and predicted outputs.</li><li>Train a weak learner, usually a decision tree, to address the current errors.</li><li>Multiply the contribution of the new learner by a learning rate.</li><li>Add the new learner to the existing ensemble.</li><li>Repeat the process for a specified number of boosting stages.</li><li>Use the combined model to make the final prediction.</li></ol>
+<div class="diagram"><svg viewBox="0 0 760 180" role="img" aria-label="Gradient boosting iterative process">
+<defs><marker id="gbarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.4"><rect x="8" y="55" width="115" height="55" rx="8"/><rect x="155" y="55" width="125" height="55" rx="8"/><rect x="312" y="55" width="125" height="55" rx="8"/><rect x="469" y="55" width="125" height="55" rx="8"/><rect x="626" y="55" width="125" height="55" rx="8"/></g>
+<g font-family="Arial" fill="#192536" font-size="13" text-anchor="middle"><text x="65" y="78">Initial</text><text x="65" y="95">prediction</text><text x="217" y="78">Calculate</text><text x="217" y="95">errors</text><text x="374" y="78">Train next</text><text x="374" y="95">tree</text><text x="531" y="78">Update</text><text x="531" y="95">ensemble</text><text x="688" y="78">Final</text><text x="688" y="95">prediction</text></g>
+<g stroke="#2457a7" stroke-width="1.8" marker-end="url(#gbarr)"><path d="M123 82 H151"/><path d="M280 82 H308"/><path d="M437 82 H465"/><path d="M594 82 H622"/></g>
+<path d="M374 112 V145 H217 V113" fill="none" stroke="#2457a7" stroke-dasharray="5 4" stroke-width="1.5" marker-end="url(#gbarr)"/><text x="295" y="164" font-family="Arial" font-size="12" fill="#596779" text-anchor="middle">Repeat for more boosting stages</text>
+</svg><div class="caption">Figure 1: Gradient boosting adds new trees to improve previous predictions.</div></div>
+<h3>Ways to improve performance</h3>
+<ul><li><b>Learning rate:</b> Controls how much each new tree contributes. A smaller learning rate makes updates gradual and may improve generalization, but usually requires more trees.</li><li><b>Number of trees:</b> Increase the number of boosting stages carefully. Too few trees may underfit; too many may overfit or increase training time.</li><li><b>Tree depth:</b> Control the complexity of each weak learner. Shallow trees can reduce overfitting, while deeper trees can learn more complex patterns.</li><li><b>Subsampling:</b> Train each tree using a portion of the training data to add randomness and help reduce overfitting.</li><li><b>Validation:</b> Monitor performance on validation data and stop adding trees when validation performance stops improving.</li></ul>
+<div class="note"><b>Key point:</b> Gradient boosting is sequential: each new learner addresses the errors of the existing ensemble. This is different from a random forest, where trees are generally trained independently and their predictions are combined.</div>
+<p><b>Conclusion:</b> Gradient boosting is a powerful ensemble method based on iterative improvement. It combines weak decision-tree learners by following the loss gradient. Appropriate choices of learning rate, tree count, depth and subsampling, together with validation, help balance model accuracy and generalization.</p>
+<div class="footer">Source basis: Unit 1 PDF, page 9; January 2024 papers, Sets 2 and 3.</div>
+</article>
+
+<article id="q3">
+<h2>3. Explain Probabilistic Modelling with Naive Bayes.</h2>
+<p><b>Introduction:</b> Probabilistic modelling is an approach that uses probability and statistics to understand data and make predictions. It estimates the likelihood of possible outcomes based on observed features. One of the most popular probabilistic models is <b>Naive Bayes</b>, which is commonly used for classification tasks such as spam filtering, text classification and medical diagnosis.</p>
+<h3>Bayes' theorem</h3>
+<p>Naive Bayes is based on Bayes' theorem, which calculates the probability of a hypothesis or class given observed evidence. It combines prior knowledge about a class with the likelihood of observing the input features under that class.</p>
+<p>Bayes' theorem is written as:</p>
+<p style="text-align:center;font-size:19px"><b>P(C | X) = [P(X | C) × P(C)] / P(X)</b></p>
+<p>Here, <b>P(C | X)</b> is the posterior probability of class C given input X; <b>P(X | C)</b> is the likelihood of observing X when the class is C; <b>P(C)</b> is the prior probability of the class; and <b>P(X)</b> is the evidence or probability of the input.</p>
+<h3>Why is it called Naive Bayes?</h3>
+<p>Naive Bayes makes a simplifying assumption that the features are conditionally independent of one another when the class is known. This means that the probability of each feature is considered separately for a given class. Although this assumption may not always be true in real-world data, it makes the algorithm simple and computationally efficient.</p>
+<h3>Working steps</h3>
+<ol><li>Collect a labelled training dataset containing examples and their classes.</li><li>Calculate the prior probability of each class from the training data.</li><li>Calculate the likelihood of each feature for every class.</li><li>For a new input, use Bayes' theorem to calculate the posterior probability for each class.</li><li>Choose the class with the highest posterior probability.</li></ol>
+<div class="diagram"><svg viewBox="0 0 760 170" role="img" aria-label="Naive Bayes classification flow">
+<defs><marker id="nbarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.4"><rect x="10" y="47" width="130" height="58" rx="8"/><rect x="175" y="47" width="130" height="58" rx="8"/><rect x="340" y="47" width="130" height="58" rx="8"/><rect x="505" y="47" width="110" height="58" rx="8"/><rect x="650" y="47" width="100" height="58" rx="8"/></g>
+<g font-family="Arial" fill="#192536" font-size="13" text-anchor="middle"><text x="75" y="72">Training</text><text x="75" y="89">data</text><text x="240" y="72">Prior and</text><text x="240" y="89">likelihood</text><text x="405" y="72">Bayes'</text><text x="405" y="89">calculation</text><text x="560" y="72">Posterior</text><text x="560" y="89">probability</text><text x="700" y="72">Predicted</text><text x="700" y="89">class</text></g>
+<g stroke="#2457a7" stroke-width="1.8" marker-end="url(#nbarr)"><path d="M140 76 H171"/><path d="M305 76 H336"/><path d="M470 76 H501"/><path d="M615 76 H646"/></g>
+</svg><div class="caption">Figure 1: Naive Bayes uses class priors and feature likelihoods to predict a class.</div></div>
+<h3>Advantages and limitations</h3>
+<ul><li>Simple to understand and implement.</li><li>Fast to train and make predictions.</li><li>Scales well to large datasets.</li><li>Useful for spam filtering, text classification and medical diagnosis.</li><li>Its conditional-independence assumption may not hold for strongly related features.</li></ul>
+<p>A closely related model mentioned in the notes is logistic regression, which is often considered a basic starting point for modern machine learning. However, logistic regression is not itself a Naive Bayes model.</p>
+<div class="diagram"><svg viewBox="0 0 700 130" role="img" aria-label="Example spam classification">
+<g fill="#f1f5fa" stroke="#2457a7" stroke-width="1.4"><rect x="20" y="18" width="190" height="42" rx="8"/><rect x="255" y="18" width="190" height="42" rx="8"/><rect x="490" y="18" width="190" height="42" rx="8"/></g>
+<g font-family="Arial" fill="#192536" text-anchor="middle" font-size="13"><text x="115" y="44">Email features</text><text x="350" y="44">Naive Bayes model</text><text x="585" y="44">Spam / Not spam</text></g>
+<g stroke="#2457a7" stroke-width="1.8"><path d="M210 39 H251 M445 39 H486"/></g>
+<text x="350" y="98" font-family="Arial" font-size="13" text-anchor="middle" fill="#596779">Illustrative application: text classification</text>
+</svg><div class="caption">Figure 2: Example application of probabilistic classification to spam detection.</div></div>
+<p><b>Conclusion:</b> Probabilistic modelling uses probability to reason about uncertain data. Naive Bayes applies Bayes' theorem and a conditional-independence assumption to classify new examples. Its simplicity, speed and scalability make it useful for many classification problems.</p>
+<div class="footer">Source basis: Unit 1 PDF, page 7; January 2024 paper, Set 4.</div>
+</article>
+
+<article id="q4">
+<h2>4. Explain Artificial Intelligence, Machine Learning and Deep Learning. Briefly describe the history and evolution of AI.</h2>
+<p><b>Introduction:</b> Artificial Intelligence (AI), Machine Learning (ML) and Deep Learning (DL) are related terms, but they have different meanings. AI is the broad field concerned with enabling machines to perform tasks associated with human intelligence. ML is a subset of AI that learns patterns from data, while DL is a subset of ML that uses artificial neural networks with multiple layers.</p>
+<h3>Artificial Intelligence</h3>
+<p>AI aims to automate intellectual tasks normally performed by humans, such as learning, reasoning and problem-solving. Early chess programs are examples of systems that followed hardcoded rules and were not machine-learning applications. Symbolic AI, which relies on rules written by programmers, was a major approach from the 1950s to the late 1980s. Expert systems became especially popular during the 1980s.</p>
+<h3>Machine Learning</h3>
+<p>Machine learning develops algorithms that learn from historical data rather than being explicitly programmed with every rule. The model identifies patterns in training data and uses them to make predictions or decisions about new data. Applications include customer-behaviour prediction, product recommendations, fraud detection and medical diagnosis.</p>
+<h3>Deep Learning</h3>
+<p>Deep learning is a type of machine learning that uses artificial neural networks to learn successive layers of increasingly meaningful representations. The depth of a model refers to the number of layers. A deep model can learn complex representations from large amounts of data and is used in image recognition, speech recognition, natural-language processing and machine translation.</p>
+<div class="diagram"><svg viewBox="0 0 700 245" role="img" aria-label="Relationship between AI ML and DL">
+<ellipse cx="350" cy="120" rx="320" ry="110" fill="#edf3fc" stroke="#2457a7" stroke-width="2"/>
+<ellipse cx="365" cy="130" rx="220" ry="83" fill="#dce8fa" stroke="#2457a7" stroke-width="2"/>
+<ellipse cx="385" cy="142" rx="112" ry="53" fill="#c5d8f4" stroke="#2457a7" stroke-width="2"/>
+<g font-family="Arial" fill="#192536" text-anchor="middle"><text x="155" y="60" font-size="18" font-weight="bold">Artificial Intelligence</text><text x="275" y="105" font-size="17" font-weight="bold">Machine Learning</text><text x="385" y="147" font-size="17" font-weight="bold">Deep Learning</text></g>
+</svg><div class="caption">Figure 1: AI contains ML, and ML contains DL.</div></div>
+<h3>Brief history and evolution</h3>
+<ul><li><b>1950s:</b> The question of whether computers could be taught to think emerged. Early AI focused heavily on symbolic rules.</li><li><b>1950s–1980s:</b> Symbolic AI and rule-based expert systems were widely used. The perceptron, an early neural network for binary classification, was developed by Frank Rosenblatt in 1957.</li><li><b>1990s:</b> Kernel methods, especially Support Vector Machines, became influential. They classify data by finding decision boundaries and maximizing the margin.</li><li><b>2000s–2010s:</b> Decision trees, random forests and gradient boosting became important practical approaches for structured data.</li><li><b>Modern period:</b> Deep learning has achieved major progress in image classification, speech recognition, handwriting transcription, translation, text-to-speech and autonomous driving.</li></ul>
+<div class="diagram"><svg viewBox="0 0 760 150" role="img" aria-label="Timeline of machine learning approaches">
+<path d="M45 72 H710" stroke="#2457a7" stroke-width="3"/>
+<g fill="#edf3fc" stroke="#2457a7" stroke-width="1.5"><circle cx="80" cy="72" r="9"/><circle cx="235" cy="72" r="9"/><circle cx="390" cy="72" r="9"/><circle cx="545" cy="72" r="9"/><circle cx="690" cy="72" r="9"/></g>
+<g font-family="Arial" fill="#192536" text-anchor="middle" font-size="13"><text x="80" y="35">1950s</text><text x="80" y="112">Symbolic AI</text><text x="235" y="35">1957</text><text x="235" y="112">Perceptron</text><text x="390" y="35">1990s</text><text x="390" y="112">Kernel methods</text><text x="545" y="35">2000s</text><text x="545" y="112">Trees & ensembles</text><text x="690" y="35">Modern</text><text x="690" y="112">Deep learning</text></g>
+</svg><div class="caption">Figure 2: Simplified timeline of approaches covered in Unit 1.</div></div>
+<p><b>Conclusion:</b> AI is the broad goal of machine intelligence, ML enables systems to learn from data, and DL uses multilayer neural networks to learn complex representations. The history of AI shows a progression from symbolic rules and early neural networks to kernel methods, tree ensembles and modern deep learning.</p>
+<div class="footer">Source basis: Unit 1 PDF, pages 1–4 and 7–9; January 2024 paper, Set 1.</div>
+</article>
+
+<article id="q5">
+<h2>5. Explain Overfitting and Underfitting in Machine Learning. How can they be reduced?</h2>
+<p><b>Introduction:</b> Overfitting and underfitting are two common problems that affect the performance of machine-learning models. The goal of machine learning is not simply to perform well on training data, but to generalize and make accurate predictions on new, unseen data. A good model must balance learning the training examples with generalizing to other examples.</p>
+<h3>Overfitting</h3>
+<p>Overfitting occurs when a model learns the training data too well and begins to memorize noise, outliers or specific details. It may achieve very good performance on training data but perform poorly on new data. For example, a model trained to predict a disease may memorize particular patterns in the training patients rather than learning relationships that apply to other patients. Overfitting is associated with a model that is too complex for the available data.</p>
+<h3>Underfitting</h3>
+<p>Underfitting occurs when a model does not learn the training data sufficiently. It fails to capture the important relationships in the data and makes inaccurate predictions on both training and unseen data. For example, a very simple model may fail to learn how house features such as size and location affect house prices. Underfitting can occur when a model is too simple or has not been trained sufficiently.</p>
+<table><tr><th>Aspect</th><th>Overfitting</th><th>Underfitting</th></tr><tr><td>Training performance</td><td>Very good</td><td>Poor</td></tr><tr><td>Test performance</td><td>Poor</td><td>Poor</td></tr><tr><td>Main reason</td><td>Model learns noise and details</td><td>Model is too simple or insufficiently trained</td></tr><tr><td>Remedy</td><td>Regularization, dropout, smaller model</td><td>More suitable model capacity or better training</td></tr></table>
+<div class="diagram"><svg viewBox="0 0 760 230" role="img" aria-label="Conceptual underfitting good fit and overfitting curves">
+<path d="M60 18 V190 H720" stroke="#192536" stroke-width="1.5" fill="none"/>
+<path d="M75 155 Q380 150 700 145" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M75 170 Q180 35 360 90 T700 160" stroke="#2457a7" stroke-width="3" fill="none"/>
+<path d="M75 180 Q140 20 230 150 T390 80 T550 170 T700 50" stroke="#16805d" stroke-width="3" fill="none"/>
+<g font-family="Arial" fill="#192536" font-size="13"><text x="15" y="20">Error</text><text x="350" y="220">Model complexity</text><text x="80" y="207" fill="#d97706">Underfitting</text><text x="330" y="55" fill="#2457a7">Good fit</text><text x="575" y="35" fill="#16805d">Overfitting</text></g>
+</svg><div class="caption">Figure 1: Conceptual illustration of underfitting, an appropriate fit and overfitting as model complexity changes.</div></div>
+<h3>Methods to reduce overfitting</h3>
+<ol><li><b>Reduce network size:</b> A less complex model is less likely to memorize noise and outliers.</li><li><b>Weight regularization:</b> L1 regularization adds a penalty proportional to the absolute values of weights. L2 regularization adds a penalty proportional to the squared values of weights.</li><li><b>Dropout:</b> Randomly drops selected neurons during training. In Keras, a dropout layer can be added, for example <b>Dropout(0.2)</b>, which specifies a dropout rate of 0.2.</li><li><b>Use validation data:</b> Monitor performance on data not used to update the model, so that worsening generalization can be detected.</li></ol>
+<h3>Evaluation and generalization</h3>
+<p>The notes describe training, validation and test sets. The training set is used to fit the model, the validation set is used to tune hyperparameters, and the test set is used for final evaluation. K-fold validation divides data into k folds, trains repeatedly using different folds for validation, and averages the performance scores. This can provide a more reliable estimate than a single split, although it requires more computation.</p>
+<div class="diagram"><svg viewBox="0 0 760 125" role="img" aria-label="Training validation and test data split">
+<rect x="25" y="30" width="440" height="48" fill="#dce8fa" stroke="#2457a7" stroke-width="1.5"/><rect x="465" y="30" width="135" height="48" fill="#f5ead7" stroke="#2457a7" stroke-width="1.5"/><rect x="600" y="30" width="135" height="48" fill="#e5f3ec" stroke="#2457a7" stroke-width="1.5"/>
+<g font-family="Arial" fill="#192536" font-size="14" text-anchor="middle"><text x="245" y="58">Training set</text><text x="532" y="58">Validation</text><text x="667" y="58">Test set</text><text x="245" y="103" font-size="12">Fit model parameters</text><text x="532" y="103" font-size="12">Tune model</text><text x="667" y="103" font-size="12">Final evaluation</text></g>
+</svg><div class="caption">Figure 2: Purpose of training, validation and test sets.</div></div>
+<p><b>Conclusion:</b> Overfitting means memorizing training details and failing to generalize, while underfitting means failing to learn the important patterns. Model complexity, L1/L2 regularization, dropout and careful validation help control these problems and improve performance on unseen data.</p>
+<div class="footer">Source basis: Unit 1 PDF, pages 11–15; January 2024 papers, Sets 2 and 4.</div>
+</article>
+<p class="footer">Study tip: Learn the diagrams and bold keywords first. Use the browser Print option to print all five answers or save them as PDF.</p>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('.tabs button')], articles=[...document.querySelectorAll('article')];
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));articles.forEach(a=>a.classList.toggle('active',a.id===b.dataset.tab));}));
+</script></body></html>

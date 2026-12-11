@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Learning Techniques – Unit 2</title>
+<style>
+:root{--ink:#182230;--muted:#586579;--line:#d9e0e8;--paper:#fff;--bg:#f3f6fa;--blue:#2457a7;--pale:#eaf1fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 Arial,Helvetica,sans-serif}
+header{background:#14243a;color:white;padding:28px 18px;text-align:center}header h1{margin:0 0 6px;font-size:27px}header p{margin:0;color:#d5dfed}
+main{max-width:980px;margin:22px auto;padding:0 14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:white;color:var(--ink);padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:700}
+.tabs button.active{background:var(--blue);color:white;border-color:var(--blue)}
+article{display:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 3px 14px #14243a0b}
+article.active{display:block}h2{font-size:23px;margin:0 0 14px}h3{font-size:18px;margin:19px 0 7px}p{margin:8px 0}ul,ol{padding-left:23px}li{margin:4px 0}
+.diagram{border:1px solid var(--line);border-radius:10px;padding:12px;margin:17px 0;background:#fbfcfe;overflow-x:auto}
+.diagram svg{display:block;width:100%;height:auto;min-width:520px;max-width:820px;margin:auto}
+.caption{text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
+.note{background:var(--pale);border-left:4px solid var(--blue);padding:10px 13px;border-radius:5px;margin:14px 0}
+.formula{background:#f7f8fa;border:1px solid var(--line);padding:10px 13px;border-radius:7px;font-family:Georgia,serif;overflow-x:auto}
+.footer{color:var(--muted);font-size:13px;margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:600px){article{padding:16px}.tabs button{flex:1 1 100%}header h1{font-size:22px}}
+@media print{body{background:white}.tabs{display:none}article{display:block!important;box-shadow:none;border:0;page-break-after:always}header{background:white;color:black;border-bottom:1px solid #aaa}header p{color:#444}main{max-width:none;margin:0;padding:0}}
+</style>
+</head>
+<body>
+<header><h1>Deep Learning Techniques – Unit 2</h1><p>Exam-focused answers · 7-mark preparation · diagrams included</p></header>
+<main>
+<nav class="tabs" aria-label="Questions">
+<button class="active" data-tab="q1">Q1. Optimization</button>
+<button data-tab="q2">Q2. Optimizers</button>
+<button data-tab="q3">Q3. Cost Functions</button>
+</nav>
+
+<article id="q1" class="active">
+<h2>1. What is optimization? Explain the measures used to minimize cost.</h2>
+<p><b>Introduction:</b> Optimization in deep learning is the process of adjusting a neural network’s parameters, such as weights and biases, to reduce the cost or loss produced by its predictions. A cost function measures how far the predicted output (ŷ) is from the actual target (y). The main approach described in the study material combines <b>gradient descent and backpropagation</b>.</p>
+<h3>Gradient Descent</h3>
+<p>Gradient descent is an iterative optimization algorithm. It calculates the gradient (slope) of the cost function with respect to the model parameters. Since the gradient points in the direction of increasing cost, the parameters are updated in the opposite, negative-gradient direction. The process is repeated until the cost reaches a minimum or stops improving.</p>
+<div class="formula">θ<sub>new</sub> = θ<sub>old</sub> − η × ∇J(θ)</div>
+<p>Here, θ represents weights and biases, η is the learning rate, and ∇J(θ) is the gradient of the cost function.</p>
+<h3>Steps in optimization</h3>
+<ol><li>Initialize the network weights and biases, usually with small random values.</li><li>Perform forward propagation to calculate the predicted output.</li><li>Use a cost function to compare the prediction with the actual output.</li><li>Apply backpropagation to calculate how much each parameter contributed to the error.</li><li>Use gradient descent to update the parameters in the negative-gradient direction.</li><li>Repeat the process over batches and epochs until the cost decreases and the model converges.</li></ol>
+<div class="diagram">
+<svg viewBox="0 0 760 190" role="img" aria-label="Optimization training flowchart">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g fill="#eaf1fc" stroke="#2457a7" stroke-width="1.5">
+<rect x="12" y="54" width="112" height="58" rx="9"/><rect x="158" y="54" width="112" height="58" rx="9"/><rect x="304" y="54" width="112" height="58" rx="9"/><rect x="450" y="54" width="112" height="58" rx="9"/><rect x="596" y="54" width="150" height="58" rx="9"/>
+</g>
+<g font-family="Arial" font-size="14" fill="#182230" text-anchor="middle"><text x="68" y="78">Initialize</text><text x="68" y="96">weights</text><text x="214" y="78">Forward</text><text x="214" y="96">propagation</text><text x="360" y="78">Calculate</text><text x="360" y="96">cost</text><text x="506" y="78">Backpropagate</text><text x="506" y="96">gradients</text><text x="671" y="78">Update weights</text><text x="671" y="96">with gradient descent</text></g>
+<g stroke="#2457a7" stroke-width="2" marker-end="url(#a)"><path d="M124 83 H154"/><path d="M270 83 H300"/><path d="M416 83 H446"/><path d="M562 83 H592"/><path d="M671 114 V155 H214 V116"/></g>
+<text x="442" y="177" font-family="Arial" font-size="13" fill="#586579" text-anchor="middle">Repeat until cost converges or training stops</text>
+</svg><div class="caption">Figure 1: Main steps used to minimize neural-network cost.</div>
+</div>
+<h3>Measures and techniques to minimize cost</h3>
+<ul><li><b>Learning rate:</b> Controls the size of each parameter update. A very small rate makes learning slow; a very large rate may overshoot the minimum or cause divergence.</li><li><b>Batch Gradient Descent:</b> Calculates the gradient using the entire training dataset before updating parameters. It is accurate but can be slow.</li><li><b>Stochastic Gradient Descent (SGD):</b> Updates parameters using one training example at a time. It is faster but produces noisier updates.</li><li><b>Mini-batch Gradient Descent:</b> Uses a small group of examples for each update. It balances computational efficiency and stable learning, so it is commonly used.</li><li><b>Backpropagation:</b> Computes gradients of the cost with respect to network parameters so that the optimizer can update them.</li><li><b>Improved optimizers:</b> Momentum, Nesterov, AdaGrad, RMSProp and Adam can improve convergence or adapt parameter updates.</li></ul>
+<div class="diagram">
+<svg viewBox="0 0 720 150" role="img" aria-label="Gradient descent moving toward a minimum">
+<path d="M35 20 C130 20 150 120 360 125 C555 128 580 28 685 20" fill="none" stroke="#2457a7" stroke-width="3"/>
+<path d="M65 34 L130 69 L205 99 L290 117 L360 124" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5"/>
+<g fill="#d97706"><circle cx="65" cy="34" r="5"/><circle cx="130" cy="69" r="5"/><circle cx="205" cy="99" r="5"/><circle cx="290" cy="117" r="5"/></g>
+<circle cx="360" cy="124" r="6" fill="#16834a"/>
+<g font-family="Arial" font-size="13" fill="#182230"><text x="40" y="14">High cost</text><text x="375" y="140">Minimum cost</text><text x="520" y="14">Cost surface</text><text x="100" y="58">Parameter updates</text></g>
+</svg><div class="caption">Figure 2: Gradient descent moves parameters toward a low-cost point.</div>
+</div>
+<p><b>Conclusion:</b> Optimization enables a neural network to learn by repeatedly measuring prediction error, calculating gradients and updating weights. A suitable learning rate, batch size and optimizer help the model reduce cost and converge effectively. Gradient descent does not guarantee the global minimum, so parameter settings and training behaviour must be monitored.</p>
+<div class="footer">Based on Unit 2 study material, Chapter 4: Training Deep Networks, especially sections 4.1–4.2.3.</div>
+</article>
+
+<article id="q2">
+<h2>2. Explain different optimizers used in deep learning.</h2>
+<p><b>Introduction:</b> An optimizer is an algorithm that updates the weights and biases of a neural network to minimize its loss or cost function. During training, the network calculates gradients using backpropagation. The optimizer uses these gradients to decide the direction and size of parameter updates. Different optimizers improve the speed, stability and efficiency of learning.</p>
+<h3>1. Stochastic Gradient Descent (SGD)</h3>
+<p>SGD updates model parameters using the gradient calculated from one training example or, in practical mini-batch training, a small batch of examples. It is simple and memory-efficient. However, its updates can be noisy and may fluctuate around the minimum.</p>
+<div class="formula">θ<sub>t+1</sub> = θ<sub>t</sub> − ηg<sub>t</sub></div>
+<h3>2. Momentum</h3>
+<p>Momentum considers the current gradient as well as the previous update. It builds velocity in directions where gradients consistently point the same way. This can accelerate convergence and reduce oscillations, especially on curved surfaces.</p>
+<h3>3. Nesterov Accelerated Gradient (NAG)</h3>
+<p>Nesterov momentum is similar to Momentum, but it first looks ahead to an estimated future position and calculates the gradient there. It then uses this information to update the parameters. This look-ahead approach can improve convergence compared with standard Momentum.</p>
+<h3>4. AdaGrad</h3>
+<p>AdaGrad means Adaptive Gradient Algorithm. It gives each parameter an individual learning rate. Parameters that receive frequent updates get smaller learning rates, while infrequent parameters receive relatively larger updates. It is useful for sparse data, such as word representations. A limitation is that the accumulated squared gradients keep increasing, causing the learning rate to become extremely small over time.</p>
+<h3>5. RMSProp</h3>
+<p>RMSProp addresses AdaGrad’s rapidly decreasing learning rate. It uses an exponentially moving average of squared gradients to normalize the current gradient. This allows the learning rate to adapt while avoiding the continuous accumulation problem of AdaGrad. It is useful in online and non-stationary settings.</p>
+<h3>6. Adam</h3>
+<p>Adam stands for Adaptive Moment Estimation. It combines ideas from Momentum and RMSProp. It maintains exponentially decaying averages of past gradients (first moment) and squared gradients (second moment). These estimates help it adapt the learning rate separately for each parameter. Adam is computationally efficient, requires relatively little memory and is widely used in deep learning.</p>
+<div class="diagram">
+<svg viewBox="0 0 760 235" role="img" aria-label="Optimizer family diagram">
+<g stroke="#2457a7" stroke-width="1.5" fill="#eaf1fc"><rect x="270" y="10" width="220" height="42" rx="9"/><rect x="28" y="100" width="205" height="48" rx="9"/><rect x="277" y="100" width="205" height="48" rx="9"/><rect x="526" y="100" width="205" height="48" rx="9"/><rect x="105" y="183" width="220" height="42" rx="9"/><rect x="435" y="183" width="220" height="42" rx="9"/></g>
+<g stroke="#2457a7" stroke-width="1.6" fill="none"><path d="M380 52 V75 H130 V96 M380 75 H380 V96 M380 75 H628 V96"/><path d="M130 148 V165 H215 V179 M628 148 V165 H545 V179"/></g>
+<g font-family="Arial" font-size="15" fill="#182230" text-anchor="middle"><text x="380" y="36">Gradient-based optimization</text><text x="130" y="120">SGD</text><text x="380" y="120">Momentum / NAG</text><text x="628" y="120">Adaptive methods</text><text x="215" y="209">AdaGrad</text><text x="545" y="209">RMSProp and Adam</text></g>
+</svg><div class="caption">Figure 1: Simplified grouping of commonly used optimizers.</div>
+</div>
+<h3>Comparison</h3>
+<ul><li><b>SGD:</b> Simple updates; may be noisy.</li><li><b>Momentum:</b> Uses past updates to accelerate learning and reduce oscillation.</li><li><b>NAG:</b> Uses a look-ahead gradient.</li><li><b>AdaGrad:</b> Parameter-specific learning rates; useful for sparse data.</li><li><b>RMSProp:</b> Uses a moving average of squared gradients.</li><li><b>Adam:</b> Combines first- and second-moment estimates; efficient and widely used.</li></ul>
+<div class="diagram">
+<svg viewBox="0 0 720 115" role="img" aria-label="Optimizer update process">
+<defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g fill="#f1f5fa" stroke="#2457a7" stroke-width="1.4"><rect x="12" y="25" width="150" height="55" rx="8"/><rect x="205" y="25" width="145" height="55" rx="8"/><rect x="393" y="25" width="135" height="55" rx="8"/><rect x="570" y="25" width="138" height="55" rx="8"/></g>
+<g font-family="Arial" font-size="14" fill="#182230" text-anchor="middle"><text x="87" y="48">Compute</text><text x="87" y="66">gradient</text><text x="277" y="48">Optimizer</text><text x="277" y="66">calculates update</text><text x="460" y="48">Update</text><text x="460" y="66">parameters</text><text x="639" y="48">Next training</text><text x="639" y="66">iteration</text></g>
+<g stroke="#2457a7" stroke-width="2" marker-end="url(#b)"><path d="M162 52 H201"/><path d="M350 52 H389"/><path d="M528 52 H566"/></g>
+</svg><div class="caption">Figure 2: How an optimizer updates model parameters during training.</div>
+</div>
+<p><b>Conclusion:</b> All optimizers aim to minimize the cost function, but they differ in how they use gradients and learning rates. SGD is a basic method, Momentum and NAG improve movement, while AdaGrad, RMSProp and Adam adapt updates. The suitable optimizer depends on the dataset and training problem.</p>
+<div class="footer">Based on Unit 2 study material, Chapter 5.4: Fancy Optimizers, pages 45–48.</div>
+</article>
+
+<article id="q3">
+<h2>3. Explain the different cost functions used in training deep networks.</h2>
+<p><b>Introduction:</b> A cost function (also called a loss function in this context) measures how far a neural network’s predicted output is from the actual target. Its value provides a measure of prediction error. During training, the network attempts to reduce this cost by adjusting weights and biases using optimization methods such as gradient descent and backpropagation. The choice of cost function depends mainly on the problem type and output activation.</p>
+<h3>1. Mean Squared Error (MSE) / Quadratic Cost</h3>
+<p>MSE is commonly used for regression problems, where the model predicts continuous numerical values. It calculates the average of the squared differences between actual and predicted values.</p>
+<div class="formula">MSE = (1/n) Σ (y − ŷ)²</div>
+<p>Here, n is the number of samples, y is the actual value and ŷ is the predicted value. Squaring makes larger errors contribute more strongly to the total cost. For example, it can be used when predicting house prices or temperature.</p>
+<h3>2. Binary Cross-Entropy</h3>
+<p>Binary cross-entropy is used for binary classification problems with two classes, such as spam/not spam or hot dog/not hot dog. It compares the actual binary label (0 or 1) with the predicted probability between 0 and 1. Incorrect predictions made with high confidence receive a larger penalty.</p>
+<div class="formula">BCE = −(1/n) Σ [y log(ŷ) + (1−y) log(1−ŷ)]</div>
+<p>It is commonly paired with a sigmoid output activation for binary classification.</p>
+<h3>3. Categorical Cross-Entropy</h3>
+<p>Categorical cross-entropy is used for multi-class classification, where an input belongs to one of several classes. The actual class labels are compared with the predicted probability distribution. The cost becomes lower when the model assigns a high probability to the correct class.</p>
+<div class="formula">CCE = −(1/n) Σᵢ Σⱼ y(i,j) log(ŷ(i,j))</div>
+<p>Here, y(i,j) is the actual label for sample i and class j, while ŷ(i,j) is the predicted probability. It is commonly paired with a softmax output layer, for example when classifying images into multiple categories.</p>
+<div class="diagram">
+<svg viewBox="0 0 740 210" role="img" aria-label="Cost function selection flowchart">
+<defs><marker id="c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g stroke="#2457a7" stroke-width="1.5" fill="#eaf1fc"><rect x="250" y="8" width="240" height="42" rx="9"/><rect x="35" y="139" width="190" height="55" rx="9"/><rect x="275" y="139" width="190" height="55" rx="9"/><rect x="515" y="139" width="190" height="55" rx="9"/></g>
+<path d="M370 50 V83 H130 V135 M370 83 V135 M370 83 H610 V135" fill="none" stroke="#2457a7" stroke-width="1.8" marker-end="url(#c)"/>
+<g font-family="Arial" font-size="15" fill="#182230" text-anchor="middle"><text x="370" y="34">Identify the prediction task</text><text x="130" y="161">Regression</text><text x="130" y="180">MSE / Quadratic cost</text><text x="370" y="161">Two classes</text><text x="370" y="180">Binary cross-entropy</text><text x="610" y="161">Multiple classes</text><text x="610" y="180">Categorical cross-entropy</text></g>
+</svg><div class="caption">Figure 1: Selecting a cost function based on the task.</div>
+</div>
+<h3>How to choose a cost function</h3>
+<ul><li><b>Type of problem:</b> Regression generally uses MSE, binary classification uses binary cross-entropy, and multi-class classification uses categorical cross-entropy.</li><li><b>Output activation:</b> Sigmoid is a suitable pairing with binary cross-entropy; softmax is a suitable pairing with categorical cross-entropy.</li><li><b>Network architecture:</b> Networks with multiple outputs or tasks may require a suitable multi-task loss.</li></ul>
+<h3>Saturated neurons and learning</h3>
+<p>A saturated neuron has an output that has reached its maximum or minimum value. This may happen when weights become too large or too small. A saturated neuron may not contribute effectively to the error signal, making learning difficult. The study material suggests using an alternative activation such as ReLU, a smaller learning rate and regularization techniques such as L1 or L2 to help avoid this problem.</p>
+<div class="diagram">
+<svg viewBox="0 0 720 125" role="img" aria-label="Cost minimization training loop">
+<defs><marker id="d" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2457a7" stroke-width="1.4"/></marker></defs>
+<g fill="#f1f5fa" stroke="#2457a7" stroke-width="1.5"><rect x="15" y="28" width="145" height="58" rx="8"/><rect x="205" y="28" width="145" height="58" rx="8"/><rect x="395" y="28" width="130" height="58" rx="8"/><rect x="570" y="28" width="135" height="58" rx="8"/></g>
+<g font-family="Arial" font-size="14" fill="#182230" text-anchor="middle"><text x="87" y="52">Predicted</text><text x="87" y="70">output</text><text x="277" y="52">Cost function</text><text x="277" y="70">measures error</text><text x="460" y="52">Backprop</text><text x="460" y="70">gradients</text><text x="637" y="52">Optimizer</text><text x="637" y="70">updates weights</text></g>
+<g stroke="#2457a7" stroke-width="2" marker-end="url(#d)"><path d="M160 57 H201"/><path d="M350 57 H391"/><path d="M525 57 H566"/></g>
+</svg><div class="caption">Figure 2: Cost measurement and parameter-update cycle.</div>
+</div>
+<p><b>Conclusion:</b> Cost functions guide neural-network learning by quantifying prediction error. MSE is suitable for regression, binary cross-entropy for two-class classification and categorical cross-entropy for multi-class classification. Selecting a suitable cost function and output activation helps the network train effectively.</p>
+<div class="footer">Based on Unit 2 study material, Chapter 4.1: Cost Functions, pages 25–27.</div>
+</article>
+<p class="footer">Study tip: Learn the diagrams and the bold keywords first. Use the Print button or your browser’s print option to save the selected answers as a PDF.</p>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('.tabs button')];
+const articles=[...document.querySelectorAll('article')];
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+ buttons.forEach(b=>b.classList.toggle('active',b===btn));
+ articles.forEach(a=>a.classList.toggle('active',a.id===btn.dataset.tab));
+}));
+</script>
+</body></html>
